@@ -24,8 +24,6 @@ import json
 import copy
 import struct
 
-from distutils.version import StrictVersion # for upgrade installations
-
 from UM.i18n import i18nCatalog
 from UM.Extension import Extension
 from UM.Message import Message
@@ -35,6 +33,7 @@ from UM.Mesh.MeshWriter import MeshWriter
 from UM.Settings.InstanceContainer import InstanceContainer
 from UM.Qt.Duration import DurationFormat
 from UM.PluginRegistry import PluginRegistry
+from UM.Version import Version # for upgrade installations (distutils was removed in Python 3.12)
 
 from UM.Application import Application
 from UM.Settings.InstanceContainer import InstanceContainer
@@ -64,7 +63,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
     ##    2) .\plugin.json
     ##    3) ..\..\resources\package.json
     ######################################################################
-    version = "1.0.1"
+    version = "1.1.0"
 
     ######################################################################
     ##  Dictionary that defines how characters are escaped when embedded in
@@ -211,7 +210,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
             return
 
         # make sure the IP Address matches the regex (the input box should do this too, but just in case)
-        ipMatch = re.search("^(([01]?[0-9]?[0-9]|2([0-4][0-9]|5[0-5]))\.){3}([01]?[0-9]?[0-9]|2([0-4][0-9]|5[0-5]))$",ipString)
+        ipMatch = re.search(r"^(([01]?[0-9]?[0-9]|2([0-4][0-9]|5[0-5]))\.){3}([01]?[0-9]?[0-9]|2([0-4][0-9]|5[0-5]))$",ipString)
 
         # if the IP address matches the regex
         if(ipMatch):
@@ -298,7 +297,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
 
         installedVersion = self._application.getPreferences().getValue("DremelPrinterPlugin/curr_version")
 
-        if StrictVersion(installedVersion) == StrictVersion(DremelPrinterPlugin.version):
+        if Version(installedVersion) == Version(DremelPrinterPlugin.version):
             # if the version numbers match, then return true
             Logger.log("i", "Dremel Plugin versions match: "+installedVersion+" matches "+DremelPrinterPlugin.version)
             return True

@@ -1,7 +1,7 @@
 {
     "name": "Dremel Printer Plugin",
     "author": "3PI Tech Solutions",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "description": "This plugin adds the Dremel 3D20, 3D40, and 3D45 printers as well as material profiles to Cura and allows exporting in the .g3drem format.",
     "supported_sdk_versions": [
         "7.0.0",
@@ -23,7 +23,11 @@
         "8.6.0",
         "8.7.0",
         "8.8.0",
-        "8.9.0"
+        "8.9.0",
+        "8.10.0",
+        "8.11.0",
+        "8.12.0",
+        "8.13.0"
     ],
     "i18n-catalog": "cura"
 }

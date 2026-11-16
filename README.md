@@ -37,6 +37,7 @@ This plugin is available within the Cura marketplace.  Users are encouraged to u
 
 | Cura Version | Last version of the 3D20 plugin that works with the version of Cura         | Supported Printers |
 |--------------|------------------------------------------------------------------------|-----|
+5.4 through 5.14 | version 1.1.0 (tested on Cura 5.14.0 / Linux only) | 3D20, 3D40, 3D45|
 5.4 through 5.9 | [version 1.0.1](https://github.com/metalman3797/Cura-Dremel-Printer-Plugin/releases/tag/1.0.1) | 3D20, 3D40, 3D45|
 5.2 through 5.3 | [version 1.0.0](https://github.com/metalman3797/Cura-Dremel-Printer-Plugin/releases/tag/1.0.0) | 3D20, 3D40, 3D45|
 5.0 through 5.1 | [version 0.8.1](https://github.com/metalman3797/Cura-Dremel-Printer-Plugin/releases/tag/0.8.1) | 3D20, 3D40, 3D45|
