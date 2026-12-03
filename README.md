@@ -37,7 +37,7 @@ This plugin is available within the Cura marketplace.  Users are encouraged to u
 
 | Cura Version | Last version of the 3D20 plugin that works with the version of Cura         | Supported Printers |
 |--------------|------------------------------------------------------------------------|-----|
-5.4 through 5.14 | version 1.1.1 (tested on Cura 5.14.0 / Linux only) | 3D20, 3D40, 3D45|
+5.4 through 5.14 | version 1.2.0 (tested on Cura 5.14.0 / Linux only) | 3D20, 3D40, 3D45|
 5.4 through 5.9 | [version 1.0.1](https://github.com/metalman3797/Cura-Dremel-Printer-Plugin/releases/tag/1.0.1) | 3D20, 3D40, 3D45|
 5.2 through 5.3 | [version 1.0.0](https://github.com/metalman3797/Cura-Dremel-Printer-Plugin/releases/tag/1.0.0) | 3D20, 3D40, 3D45|
 5.0 through 5.1 | [version 0.8.1](https://github.com/metalman3797/Cura-Dremel-Printer-Plugin/releases/tag/0.8.1) | 3D20, 3D40, 3D45|
@@ -139,6 +139,16 @@ preview image on the Dremel:
 4.  If the screenshot fails for some reason then the plugin's icon will be selected as the preview image.
 
 ---
+# <a name="Network_Printing"></a>Network Printing (3D40 / 3D45)
+
+Version 1.2.0 adds a **Print over network** button that sends a sliced job straight to the printer over your network.
+
+1. On the printer, open **Help > About** and note the **WIFI IP** (or Ethernet IP).
+2. In Cura, open **Extensions > Dremel Printer Plugin > Preferences**, enter that address under "Network Settings for Printing and Monitoring" and press **Set Printer IP**.
+3. Slice as usual, then pick **Print over network** from the save button's drop-down.
+
+The plugin checks that the printer reports `ready`, uploads plain Marlin g-code (the printer does not take .g3drem files over the network) and starts the print. The computer and the printer must be on the same network. The protocol is the one documented by [Dremel3D-CuraPrintr](https://github.com/lwerner-lshigh/Dremel3D-CuraPrintr).
+
 # <a name="Dremel_3D45_Camera"></a>Dremel 3D45 Camera
 The Dremel 3D45 is equipped with a camera that can be used to monitor the printer.  In order to use the camera with this plugin follow the instructions below:
 1.  Determine the IP address of the Dremel3D45 by turning on the printer and clicking on Tools->About.  The IP address of the printer will be displayed on the screen.

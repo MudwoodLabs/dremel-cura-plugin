@@ -63,7 +63,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
     ##    2) .\plugin.json
     ##    3) ..\..\resources\package.json
     ######################################################################
-    version = "1.1.1"
+    version = "1.2.0"
 
     ######################################################################
     ##  Dictionary that defines how characters are escaped when embedded in
@@ -227,6 +227,22 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
             self.CameraIpAddress = ipMatch.group()
             if self.DremelCameraViewer is not None:
                 self.DremelCameraViewer.setIpAddress(self.CameraIpAddress)
+
+    ######################################################################
+    ##  Network printing - the IP address the "Print over network" button sends to
+    ######################################################################
+    @pyqtSlot(str)
+    def SetPrinterIpAddress(self, ipString):
+        if type(ipString) is not str:
+            return
+        ipMatch = re.search(r"^(([01]?[0-9]?[0-9]|2([0-4][0-9]|5[0-5]))\.){3}([01]?[0-9]?[0-9]|2([0-4][0-9]|5[0-5]))$", ipString.strip())
+        if not ipMatch:
+            Message("\"" + ipString + "\" is not a valid IP address", title = "Dremel Printer Plugin").show()
+            return
+        Logger.log("i", "SetPrinterIpAddress: Setting network printer IP Address " + ipMatch.group())
+        self.setPreferenceValue("printer_ip_address", ipMatch.group())
+        Message("Network printing will send jobs to the Dremel at " + ipMatch.group() +
+                ". Use the \"Print over network\" button after slicing.", title = "Dremel Printer Plugin").show()
 
     # shows the camera window
     def showCamera(self):

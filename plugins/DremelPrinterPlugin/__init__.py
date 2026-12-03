@@ -2,6 +2,7 @@
 # Cura is released under the terms of the LGPLv3 or higher.
 
 from . import DremelPrinterPlugin
+from . import NetworkPrint
 
 from UM.i18n import i18nCatalog
 catalog = i18nCatalog("cura")
@@ -20,5 +21,8 @@ def getMetaData():
 
 def register(app):
     plugin = DremelPrinterPlugin.DremelPrinterPlugin()
-    return { "mesh_writer": plugin,
+    # The output device is listed first: Uranium remembers the LAST object registered for a plugin id
+    # as "the" plugin object, and that must stay the main DremelPrinterPlugin.
+    return { "output_device": NetworkPrint.DremelNetworkOutputDevicePlugin(),
+             "mesh_writer": plugin,
              "extension": plugin}
