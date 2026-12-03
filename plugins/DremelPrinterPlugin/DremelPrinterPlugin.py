@@ -63,7 +63,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
     ##    2) .\plugin.json
     ##    3) ..\..\resources\package.json
     ######################################################################
-    version = "1.1.0"
+    version = "1.1.1"
 
     ######################################################################
     ##  Dictionary that defines how characters are escaped when embedded in
@@ -630,7 +630,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
     ##  breakdown of the dremel g3drem file format see the following page:
     ##  https://github.com/metalman3797/Cura-Dremel-3D20-Plugin/blob/master/README.md#technical-details-of-the-g3drem-file-format
     ######################################################################
-    def write(self, stream, nodes, mode = MeshWriter.OutputMode.BinaryMode):
+    def write(self, stream, nodes, mode = MeshWriter.OutputMode.BinaryMode, **kwargs):  # Cura passes extra keyword args (e.g. mime_type)
         try:
             if mode != MeshWriter.OutputMode.BinaryMode:
                 Logger.log("e", "Dremel Plugin does not support non-binary mode.")
