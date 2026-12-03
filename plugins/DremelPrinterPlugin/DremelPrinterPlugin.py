@@ -63,7 +63,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
     ##    2) .\plugin.json
     ##    3) ..\..\resources\package.json
     ######################################################################
-    version = "1.2.1"
+    version = "1.2.2"
 
     ######################################################################
     ##  Dictionary that defines how characters are escaped when embedded in

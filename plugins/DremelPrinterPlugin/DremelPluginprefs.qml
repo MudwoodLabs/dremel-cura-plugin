@@ -11,8 +11,8 @@ UM.Dialog
     property string installStatusText
     height: minimumHeight
     width: minimumWidth
-    minimumWidth: 400 * screenScaleFactor
-    minimumHeight: 180 * screenScaleFactor
+    minimumWidth: 460 * screenScaleFactor
+    minimumHeight: 320 * screenScaleFactor
     title: "Dremel Plugin Preferences"
 
     function checkBooleanVals(val) {
