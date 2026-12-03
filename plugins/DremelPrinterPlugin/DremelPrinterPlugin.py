@@ -63,7 +63,7 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
     ##    2) .\plugin.json
     ##    3) ..\..\resources\package.json
     ######################################################################
-    version = "1.2.0"
+    version = "1.2.1"
 
     ######################################################################
     ##  Dictionary that defines how characters are escaped when embedded in
@@ -103,6 +103,11 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
         # if oldLastScreenshotFolder is not None:
         #     self._application.getPreferences().addPreference("DremelPrinterPlugin/last_screenshot_folder",oldLastScreenshotFolder)
         #     self._application.getPreferences().removePreference("Dremel_3D20/last_screenshot_folder")
+
+        # Register the network printer address with an EMPTY default. If it is first created with the
+        # address itself as the default, Cura neither signals the change nor saves it to cura.cfg.
+        if self._application.getPreferences().getValue("DremelPrinterPlugin/printer_ip_address") is None:
+            self._application.getPreferences().addPreference("DremelPrinterPlugin/printer_ip_address", "")
 
         if self._application.getPreferences().getValue("DremelPrinterPlugin/last_screenshot_folder") is None:
             self._application.getPreferences().addPreference("DremelPrinterPlugin/last_screenshot_folder",str(os.path.expanduser('~')))
@@ -241,6 +246,8 @@ class DremelPrinterPlugin(QObject, MeshWriter, Extension):
             return
         Logger.log("i", "SetPrinterIpAddress: Setting network printer IP Address " + ipMatch.group())
         self.setPreferenceValue("printer_ip_address", ipMatch.group())
+        # save right away so the address survives a restart even if Cura is not closed normally
+        self._application.getPreferences().writeToFile(Resources.getStoragePath(Resources.Preferences, self._application.getApplicationName() + ".cfg"))
         Message("Network printing will send jobs to the Dremel at " + ipMatch.group() +
                 ". Use the \"Print over network\" button after slicing.", title = "Dremel Printer Plugin").show()
 

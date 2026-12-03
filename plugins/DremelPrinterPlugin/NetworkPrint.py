@@ -171,6 +171,9 @@ class DremelNetworkOutputDevicePlugin(OutputDevicePlugin):
 
     def start(self) -> None:
         application = Application.getInstance()
+        preferences = application.getPreferences()
+        if preferences.getValue(PREFERENCE) is None:  # empty default - see DremelPrinterPlugin.__init__
+            preferences.addPreference(PREFERENCE, "")
         application.globalContainerStackChanged.connect(self.refresh)
         application.getPreferences().preferenceChanged.connect(self._onPreferenceChanged)
         Logger.log("i", "Dremel network print: output device plugin started")
